@@ -1,0 +1,7 @@
+site/
+*.pyc
+__pycache__/
+.venv/
+.env
+.git
+*.swp

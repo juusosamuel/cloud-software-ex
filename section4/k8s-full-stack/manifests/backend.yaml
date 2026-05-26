@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend # Do not change this name
+spec:
+  replicas: 2 # Do not change this
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend # This label matches the selector
+    spec:
+      initContainers: # Do not change this initContainers section
+      - name: wait-for-postgres
+        image: busybox
+        command: ['sh', '-c', 'until nc -z postgres 5432; do echo waiting for postgres; sleep 2; done;']
+      containers:
+        - name: backend
+          image: nodejs-backend:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          env:
+            - name: POSTGRES_HOST
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "myappdb"                
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend # Do not change this name
+spec:
+  selector:
+    app: backend
+  ports:
+    - name: backend-port
+      protocol: TCP
+      port: 3000
+      targetPort: 3000  

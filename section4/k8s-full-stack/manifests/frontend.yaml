@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend # Do not change this name
+spec:
+  replicas: 2 # Do not change this
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      initContainers: # Do not change this initContainers section
+        - name: wait-for-backend
+          image: busybox:1.35
+          command: ['sh', '-c']
+          args:
+            - |
+              echo "Waiting for backend service to be ready..."
+              until nc -z backend 3000; do
+                echo "Backend not ready yet, waiting..."
+                sleep 2
+              done
+              echo "Backend is ready!"
+      containers:
+        - name: frontend
+          image: reactjs-ui:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+          env:
+            - name: REACT_APP_API_URL
+              value: "http://backend:3000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend # Do not change this name
+spec:
+  selector:
+    app: frontend
+  ports:
+    - name: frontend-port
+      protocol: TCP
+      port: 80
+      targetPort: 80

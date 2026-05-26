@@ -1,0 +1,565 @@
+openapi: 3.0.0
+info:
+  title: Course Management System
+  version: 1.0.0
+servers:
+  - url: "http://127.0.0.1:3000/api"
+    description: Local development server
+
+paths:
+  /health:
+    get:
+      description: Checks if the API is up and running
+      tags:
+        - Health
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+
+  /courses:
+    get:
+      summary: Get All Courses
+      description: Retrieves a list of all courses
+      tags:
+        - Courses
+      responses:
+        '200':
+          description: An array of courses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Courses'
+        '500':
+          description: Failed to fetch courses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'        
+    post:
+      summary: Create a New Course
+      description: Adds a new course to the system
+      tags:
+        - Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '201':
+          description: Course created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to create course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /courses/{course_id}:
+    parameters:
+      - in: path
+        name: course_id
+        required: true
+        schema:
+          type: integer
+        description: The course_id of the course
+    get:
+      summary: Get Course by course_id
+      description: Retrieves a single course by its course_id
+      tags:
+        - Courses
+      responses:
+        '200':
+          description: The requested course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to fetch course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update Course by course_id
+      description: Updates the details of an existing course
+      tags:
+        - Courses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '200':
+          description: Course updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unprocessable entity (e.g., provided professor_id does not exist)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to update course
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+    delete:
+      summary: Delete Course by course_id
+      description: Deletes a course from the system
+      tags:
+        - Courses
+      responses:
+        '200':
+          description: Course deleted successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '404':
+          description: Course not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to delete course.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+  /professors:
+    get:
+      summary: Get All Professors
+      description: Retrieves a list of all professors and the courses they teach.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: An array of professors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professors'
+        '500':
+          description: Failed to fetch professors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+    post:
+      summary: Create a New Professor
+      description: Adds a new professor to the system.
+      tags:
+        - Professors
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Professor'
+      responses:
+        '201':
+          description: Professor created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professor'
+        '400':
+          description: Invalid input (e.g., missing fields, invalid email, or email exists).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to create professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /professors/{professor_id}:
+    parameters:
+      - in: path
+        name: professor_id
+        required: true
+        schema:
+          type: integer
+        description: The course_id of the professor.
+    get:
+      summary: Get Professor by id
+      description: Retrieves a single professor and the courses they teach.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: The requested professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professor'
+        '404':
+          description: Professor not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to fetch professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+    put:
+      summary: Update Professor by id
+      description: Updates the details of an existing professor.
+      tags:
+        - Professors
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Professor'
+      responses:
+        '200':
+          description: Professor updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professor'
+        '400':
+          description: Invalid input (e.g., invalid email format or email exists).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Professor not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to update professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+    delete:
+      summary: Delete Professor by id
+      description: Deletes a professor from the system. Fails if the professor has assigned courses.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: Professor deleted successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+        '400':
+          description: Cannot delete professor with assigned courses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Professor not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to delete professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /professors/{professor_id}/courses:
+    parameters:
+      - in: path
+        name: professor_id
+        required: true
+        schema:
+          type: integer
+        description: The id of the professor.
+    get:
+      summary: Get Courses for a Professor
+      description: Retrieves all courses taught by a specific professor.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: An array of courses for the specified professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Courses'
+        '404':
+          description: Professor not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to fetch professor courses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /professors/{professor_id}/courses/{course_id}:
+    parameters:
+      - in: path
+        name: professor_id
+        required: true
+        schema:
+          type: integer
+        description: The id of the professor.
+      - in: path
+        name: course_id
+        required: true
+        schema:
+          type: integer
+        description: The course_id of the course.
+    put:
+      summary: Assign a Course to a Professor
+      description: Assigns a course to a professor.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: Course assigned successfully. Returns the updated professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professor'
+        '404':
+          description: Professor or Course not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to assign course to professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'                
+    delete:
+      summary: Unassign a Course from a Professor
+      description: Removes a course assignment from a professor.
+      tags:
+        - Professors
+      responses:
+        '200':
+          description: Course unassigned successfully. Returns the updated professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Professor'
+        '400':
+          description: Course is not assigned to this professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Professor or Course not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Failed to unassign course from professor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Unexpected error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+
+components:
+  schemas:
+    Course:
+      type: object
+      required:
+        - name
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        description:
+          type: string
+        professor_id:
+          type: integer
+          nullable: true
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+    Courses:
+      type: array
+      items:
+        $ref: '#/components/schemas/Course'
+      description: An array of courses
+    Professor:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+        courses:
+          allOf:
+            - $ref: '#/components/schemas/Courses'
+            - readOnly: true
+    Professors:
+      type: array
+      items:
+        $ref: '#/components/schemas/Professor'
+      description: An array of professors
+    Success:
+      type: object
+      properties:
+        message:
+          type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: string

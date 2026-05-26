@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtualenv
+venv/
+.env
+.env.*
+
+# MkDocs build directory
+site/
+
+# Editor directories and files
+.vscode/
+*.swp
+.DS_Store

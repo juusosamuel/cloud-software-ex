@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migration
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: busybox:1.35
+          command: ['sh', '-c', 'until nc -z postgres 5432; do echo "Waiting for postgres..."; sleep 2; done;']    
+      containers:
+        - name: migrate
+          image: nodejs-backend:v1
+          imagePullPolicy: IfNotPresent
+          command: ["npm", "run", "migrate"]
+          # Load user and password from the secret
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          env:
+            - name: POSTGRES_HOST
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "myappdb"
+      restartPolicy: OnFailure
+  backoffLimit: 2

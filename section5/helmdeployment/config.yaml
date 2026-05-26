@@ -1,0 +1,8 @@
+deployment: {{ .Release.Name | quote }}
+name: {{ .Values.service.name | quote }}
+repository: {{ .Values.image.repository | quote }}
+tag: {{ .Values.image.tag | quote }}
+pullPolicy: {{ .Values.image.pullPolicy | quote }}
+replicas: {{ .Values.replicaCount }}
+port: {{ .Values.port }}
+runMigration: {{ .Values.migrations.enabled }}

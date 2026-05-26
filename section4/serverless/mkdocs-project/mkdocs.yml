@@ -1,0 +1,54 @@
+site_name: CS-E4190
+site_description: Official documentation for CS-E4190
+site_author: CS-E4190 staffs
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - content.code.copy
+    - toc.integrate
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Reference:
+      - API: reference/api.md
+      - CLI: reference/cli.md
+  - Project:
+      - About: project/about.md
+      - FAQ: project/faq.md
+      - Glossary: project/glossary.md
+  - Courses:
+      - Cloud Fundamentals: courses/cloud-fundamentals.md
+      - Cloud Architecture: courses/cloud-architecture.md
+      - Cloud Security: courses/cloud-security.md
+      - DevOps & CI/CD: courses/devops-ci-cd.md
+      - Serverless: courses/serverless.md
+      - Containers & Kubernetes: courses/containers-kubernetes.md
+      - Infrastructure as Code: courses/iac.md
+      - Observability & Monitoring: courses/observability.md
+      - Cost Optimization: courses/cost-optimization.md
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - codehilite
+  - footnotes
+  - tables
+  - attr_list
+  - def_list
+  - md_in_html
